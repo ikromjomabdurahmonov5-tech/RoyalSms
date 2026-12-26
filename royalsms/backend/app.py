@@ -3,7 +3,7 @@ import os, threading
 from core import app
 from services import worker
 from ops import log
-import views_auth, views_user, views_admin, views_api, views_smm, views_smm_api  # sahifalarni ulaydi
+import views_auth, views_user, views_admin, views_api, views_smm, views_smm_api, views_ai  # sahifalarni ulaydi
 
 if __name__ == "__main__":
     from waitress import serve

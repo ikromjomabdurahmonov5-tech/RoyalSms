@@ -122,3 +122,14 @@ main .card.pick{display:flex;flex-direction:column;align-items:flex-start;gap:8p
 .svlist{max-height:620px;overflow:auto;padding:2px}.svlist .tile{display:flex;margin-bottom:8px}.svlist h2{margin:16px 0 8px}
 main h1 .logo-t{width:44px;height:44px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.cats .tile{background:var(--card);padding:16px}.cat i{font-style:normal;font-size:24px;width:48px;height:48px;border-radius:13px;background:#3b82f626;display:grid;place-items:center;flex:none}
+
+/* === AI yordamchi === */
+#ai-btn{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center;background:#4f39f6;border:2px solid #8b9cf9;box-shadow:0 8px 28px #4f39f688}
+#ai-btn svg{width:28px;height:28px;fill:#fff}
+#ai{position:fixed;right:20px;bottom:92px;z-index:30;width:min(360px,calc(100vw - 24px));height:min(480px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0008;overflow:hidden}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,#3b82f6,#4f39f6);color:#fff}
+.ai-head button{background:none;box-shadow:none;padding:4px 8px}
+#ai-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#ai-log p{margin:0;padding:10px 13px;border-radius:14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+#ai-log .a{background:#8aa4d01f;align-self:flex-start}#ai-log .u{background:#4f39f6;color:#fff;align-self:flex-end}
+.ai-send{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.ai-send input{margin:0}

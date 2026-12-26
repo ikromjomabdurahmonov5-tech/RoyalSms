@@ -4,3 +4,5 @@ ADMIN_PASS=ikromjon2010
 PORT=5000
 SMM_API_URL=https://locksmm.com/api/v2
 SMM_API_KEY=locksmm_API_kalitini_shu_yerga
+GROQ_API_KEY=groq_kalitini_shu_yerga
+AI_DAILY=10

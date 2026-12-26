@@ -15,4 +15,15 @@ function ts(){const o=R.classList.toggle('nosnow');try{localStorage.snow=o?'off'
 <footer><div class="trees" aria-hidden="true">🌲🌲🌲</div><b>♛ RoyalSms</b><p>{% for u,n in [('/','Bosh sahifa'),('/buy','Raqam olish'),('/plans','Tariflar'),('/support','Murojaat'),('/docs','API hujjati')] %}<a href="{{u}}">{{n}}</a>{% endfor %}</p><small>© RoyalSms. Barcha huquqlar himoyalangan.</small></footer>
 <script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.closest('.code').querySelector('pre').innerText).then(()=>b.textContent='Nusxalandi'));
 document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type=='password'?'text':'password'});document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.v).then(()=>b.textContent='Nusxalandi'));
-document.querySelectorAll('.find').forEach(i=>i.oninput=()=>document.querySelectorAll(i.dataset.t).forEach(x=>x.hidden=!x.dataset.n.includes(i.value.trim().toLowerCase())))</script></html>
+document.querySelectorAll('.find').forEach(i=>i.oninput=()=>document.querySelectorAll(i.dataset.t).forEach(x=>x.hidden=!x.dataset.n.includes(i.value.trim().toLowerCase())))</script><button type="button" id="ai-btn" aria-label="AI yordamchi" title="AI yordamchi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM18 15l.8 2.2L21 18l-2.200.8L18 21l-.8-2.200L15 18l2.200-.8z"/></svg></button>
+<section id="ai" hidden aria-label="AI yordamchi"><div class="ai-head"><b>✨ AI yordamchi</b><button type="button" id="ai-x" aria-label="Yopish">✕</button></div>
+<div id="ai-log" aria-live="polite"><p class="a">Salom! RoyalSms bo‘yicha savolingizni yozing.</p></div>
+<div class="ai-send"><input id="ai-in" maxlength="500" placeholder="Savolingiz…"><button type="button" id="ai-go" aria-label="Yuborish">➤</button></div></section>
+<script>(()=>{const $=i=>document.getElementById(i),box=$('ai'),log=$('ai-log'),inp=$('ai-in'),h=[];let wait=false;
+const add=(c,t)=>{const p=document.createElement('p');p.className=c;p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;return p};
+$('ai-btn').onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)inp.focus()};$('ai-x').onclick=()=>box.hidden=true;
+async function ask(){const t=inp.value.trim();if(!t||wait)return;wait=true;inp.value='';add('u',t);h.push({role:'user',content:t});const p=add('a','Yozmoqda…');
+try{const d=new FormData();d.append('csrf','{{session.csrf}}');d.append('history',JSON.stringify(h.slice(-5)));const r=await (await fetch('/assistant',{method:'POST',body:d})).json();p.textContent=r.answer;h.push({role:'assistant',content:r.answer})}
+catch(e){p.textContent='Xatolik. Sahifani yangilab, qayta urinib ko‘ring.';h.pop()}wait=false;log.scrollTop=log.scrollHeight}
+$('ai-go').onclick=ask;inp.onkeydown=e=>{if(e.key=='Enter')ask();if(e.key=='Escape')box.hidden=true}})()</script>
+</html>
