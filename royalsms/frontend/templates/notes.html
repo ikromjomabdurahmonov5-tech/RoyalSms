@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}{% import '_ui.html' as ui %}
+<h1>🔔 Xabarlar</h1>{% for n in rows %}<div class="card">{{n.text}}{% if not n.seen %} <b class="blue">(yangi)</b>{% endif %}</div>{% else %}<div class="card empty"><h2>Xabar yo‘q</h2></div>{% endfor %}{% endblock %}

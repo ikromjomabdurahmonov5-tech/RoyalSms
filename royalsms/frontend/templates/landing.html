@@ -1,0 +1,10 @@
+{% set wide=true %}{% extends 'base.html' %}{% block body %}{% import '_ui.html' as ui %}
+<section id="bosh" class="tab hero"><div><span class="pill">● Telegram, Instagram, WhatsApp va boshqa tarmoqlar uchun raqamlar</span><h1><span class="grad">Virtual raqamlarni</span> soniyalar ichida oling!</h1>
+<p class="mute">Telegram, Instagram, TikTok, WhatsApp va boshqa tarmoqlar uchun tayyor raqamlar. Tarmoq va davlatni tanlang, raqamni oling va kodni shu saytning o‘zida qabul qiling. Narxlar so‘mda.</p>
+<a class="btn big-btn" href="/register">Hoziroq boshlash</a> <a class="btn dim big-btn" href="/login">Hisobga kirish</a>
+<div class="stats"><div><b>So‘mda</b>Barcha narxlar</div><div><b>Darhol</b>Raqam va kod bir joyda</div><div><b>24/7</b>Avtomatik tizim</div></div></div>
+<div class="card snowy list"><div class="row"><h2>✈ Telegram raqamlar</h2><span class="online">Online</span></div>
+{% for c in rows[:5] %}<div class="item">{% if c|iso %}<img class="flag" src="https://flagcdn.com/w40/{{c|iso}}.png" alt="">{% else %}<span class="flag">🌐</span>{% endif %}<div><b>{{c.name}}</b><small>Telegram • Mavjud: {{c.stock}} ta</small></div><strong>{{'{:,.0f}'.format(price(c.price|float,'tg')|float).replace(',',' ')}} so‘m</strong><a class="btn" href="/register">Olish</a></div>{% else %}<p>Narxlar hozir yuklanmadi.</p>{% endfor %}</div></section>
+<section id="tariflar" class="tab">{{ui.head()}}<div class="plans">{% for i,p in {1:('Start',50000,2),2:('Standart',70000,4),3:('Pro',100000,5)}.items() %}<div class="card snowy {{'best' if i==3}}">{{ui.plan(i,p)}}<a class="btn {{'dim' if i!=3}}" href="/login">Kirib sotib olish</a></div>{% endfor %}</div></section>
+<section id="api" class="tab">{{ui.docs(request.url_root,true)}}</section>
+<script>function tab(){const h=['tariflar','api'].includes(location.hash.slice(1))?location.hash.slice(1):'bosh';document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!=h);document.querySelectorAll('header .h').forEach(a=>a.classList.toggle('on',a.dataset.t==h));scrollTo(0,0)}addEventListener('hashchange',tab);tab()</script>{% endblock %}

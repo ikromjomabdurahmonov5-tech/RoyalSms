@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}{% import '_ui.html' as ui %}
+<h1>🚀 SMM buyurtmalarim</h1><div class="bar"><a class="btn dim" href="/orders">Raqam buyurtmalari</a><a class="btn" href="/smm">＋ Yangi buyurtma</a></div>
+{% for o in rows %}<div class="card"><h2>#{{o.id}} {{o.name}}</h2><p class="mute" style="overflow-wrap:anywhere">{{o.link}}<br>Miqdor: {{o.quantity}}, narxi: {{ui.som(o.price)}}</p>
+<b>{{ {'wait':'Bajarilmoqda','done':'Bajarildi','cancel':'Bekor qilindi, pul qaytarildi','partial':'Qisman bajarildi, qolgani qaytarildi','unknown':'Admin tekshirmoqda'}[o.status] }}</b>
+{% if o.status=='wait' %}<form method="post" action="/smm/orders/{{o.id}}">{{ui.csrf()}}<button class="dim">Holatni yangilash</button></form>{% endif %}</div>
+{% else %}<div class="card empty"><h2>Hali SMM buyurtma yo‘q</h2><a class="btn" href="/smm">Xizmat tanlash</a></div>{% endfor %}{% endblock %}

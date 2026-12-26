@@ -1,0 +1,18 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoyalSms</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/style.css">
+<script>const R=document.documentElement;try{R.dataset.theme=localStorage.theme||'dark';if(localStorage.snow=='off')R.classList.add('nosnow')}catch(e){}
+function tt(){R.dataset.theme=R.dataset.theme=='dark'?'light':'dark';try{localStorage.theme=R.dataset.theme}catch(e){}}
+function ts(){const o=R.classList.toggle('nosnow');try{localStorage.snow=o?'off':'on'}catch(e){}}</script>
+<header><a class="brand" href="/"><em>♛</em><span>Royal<b>Sms</b><small>Virtual raqamlar</small></span></a>
+{% if user %}{% for u,n in [('/','⌂ Bosh sahifa'),('/services','▦ Xizmatlar'),('/plans','♕ Tariflar'),('/orders','▤ Buyurtmalar'),('/support','🎧 Murojaat'),('/docs','</> API')] %}<a class="h {{'on' if request.path==u or (u=='/services' and (request.path=='/buy' or request.path.startswith('/smm')))}}" href="{{u}}">{{n}}</a>{% endfor %}{% if user.admin %}<a class="h" href="/admin">Admin</a>{% endif %}<i class="gap"></i>
+{% else %}{% for t,n in [('bosh','⌂ Bosh sahifa'),('tariflar','♕ Tariflar'),('api','</> API')] %}<a class="h" data-t="{{t}}" href="/#{{t}}">{{n}}</a>{% endfor %}<i class="gap"></i>{% endif %}
+<button class="ico" onclick="tt()" title="Yorug‘/qorong‘i">☼</button><button class="ico" onclick="ts()" title="Qor">❄</button>
+{% if user %}<a class="btn dim" href="/notes" title="Xabarlar">🔔{% if unread %}<sup>{{unread}}</sup>{% endif %}</a><a class="btn dim money" href="/topup">{{'{:,.0f}'.format(user.balance|float).replace(',',' ')}} so‘m ＋</a><span class="btn dim who"><a href="/profile"><i>{{(user.name or user.login)[0]|upper}}</i>{{user.login}}</a><a href="/logout" title="Chiqish">⎋</a></span>
+{% else %}<a class="btn dim" href="/login">Kirish</a><a class="btn" href="/register">Ro‘yxatdan o‘tish</a>{% endif %}</header>
+<div class="lights" aria-hidden="true">{% for n in range(40) %}<i></i>{% endfor %}</div>
+<div class="snow" aria-hidden="true">{% for n in range(45) %}<i style="left:{{(n*37)%100}}%;width:{{3+n%5}}px;height:{{3+n%5}}px;animation-duration:{{10+n%9}}s;animation-delay:-{{(n*13)%19}}s"></i>{% endfor %}</div>
+<main class="{{"" if user or wide else "guest"}}" style="{{'margin:auto' if wide}}">{% for m in get_flashed_messages() %}<div class="flash">{{m}}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer><div class="trees" aria-hidden="true">🌲🌲🌲</div><b>♛ RoyalSms</b><p>{% for u,n in [('/','Bosh sahifa'),('/buy','Raqam olish'),('/plans','Tariflar'),('/support','Murojaat'),('/docs','API hujjati')] %}<a href="{{u}}">{{n}}</a>{% endfor %}</p><small>© RoyalSms. Barcha huquqlar himoyalangan.</small></footer>
+<script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.closest('.code').querySelector('pre').innerText).then(()=>b.textContent='Nusxalandi'));
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type=='password'?'text':'password'});document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.v).then(()=>b.textContent='Nusxalandi'));
+document.querySelectorAll('.find').forEach(i=>i.oninput=()=>document.querySelectorAll(i.dataset.t).forEach(x=>x.hidden=!x.dataset.n.includes(i.value.trim().toLowerCase())))</script></html>

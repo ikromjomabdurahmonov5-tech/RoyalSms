@@ -1,0 +1,32 @@
+2026-12-26 22:35:18,466 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 22:35:18,466 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 22:35:18,497 INFO Zaxira nusxa: C:\Users\user\PycharmProjects\nomerbot\royalsms\backend\data/backups/royalsms-2026-12-26.db
+2026-12-26 22:38:01,932 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 22:38:01,933 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 22:40:33,493 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 22:40:33,494 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 22:45:13,742 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 22:45:13,744 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 22:50:18,213 ERROR Xarid xatosi: user=1 net=fu javob={'status': 'error', 'error': 'Balans yetarli emas', 'need': 180, 'balance': 0}
+2026-12-26 23:06:53,022 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:06:53,023 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 23:30:10,820 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:30:10,820 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 23:48:12,294 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:48:12,295 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 23:52:27,182 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:52:27,182 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 23:56:15,154 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:56:15,155 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-26 23:58:38,415 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-26 23:58:38,416 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-27 00:00:38,477 INFO Zaxira nusxa: C:\Users\user\PycharmProjects\nomerbot\royalsms\backend\data/backups/royalsms-2026-12-27.db
+2026-12-27 00:09:26,956 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-27 00:09:26,956 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-27 00:18:07,259 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-27 00:18:07,260 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-27 00:21:34,672 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-27 00:21:34,673 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-27 00:24:51,850 WARNING Admin paroli oddiy. Admin panelga kirib Profil orqali almashtiring.
+2026-12-27 00:24:51,851 INFO RoyalSMS: http://127.0.0.1:5000
+2026-12-27 00:26:16,278 ERROR SMM xarid xatosi: user=1 xizmat=1074 xato=Order placed from a non-allowed IP address: 185.139.138.213
