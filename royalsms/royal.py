@@ -1266,7 +1266,7 @@ ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_ID", "").replace(" ", "").split(",
 def main_menu(u):
     rows = [[{"text": t} for t in r] for r in MENU]
     if WEBAPP.startswith("https://"):
-        rows.insert(0, [{"text": "🌐 Ilovani ochish", "web_app": {"url": WEBAPP + "/tg"}}])
+        rows.insert(0, [{"text": "🌐 Ilovani ochish"}])
     if u["tgid"] in ADMIN_IDS:
         rows.append([{"text": "🛠 Admin panel"}])
     return {"keyboard": rows, "resize_keyboard": True}
@@ -1709,11 +1709,14 @@ def on_message(m):
         state.pop(chat, None)
         return welcome(chat)
     if u["blocked"]: return send(chat, "Siz bloklangansiz.")
-    buttons = [t for r in MENU for t in r] + ["🛠 Admin panel", "/admin", "/start", "/bekor"]
+    buttons = [t for r in MENU for t in r] + ["🌐 Ilovani ochish", "🛠 Admin panel", "/admin", "/start", "/bekor"]
     if text in buttons:
         state.pop(chat, None)
         step = None
     if text in ("/start", "/bekor"): send(chat, "Bosh menyu.", markup=main_menu(u))
+    elif text == "🌐 Ilovani ochish" and WEBAPP.startswith("https://"):
+        send(chat, "Ilovani pastdagi tugma orqali oching.",
+             markup={"inline_keyboard": [[{"text": "🌐 Ochish", "web_app": {"url": WEBAPP + "/tg"}}]]})
     elif text == MENU[0][0]: nets_view(chat)
     elif text == MENU[0][1]: smm_nets(chat)
     elif text == MENU[1][0]: orders_view(chat, u)
